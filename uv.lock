@@ -1189,7 +1189,7 @@ wheels = [
 [[package]]
 name = "wm"
 version = "0.1.0"
-source = { git = "https://github.com/josh-gree/wm.git#d14f6c05e92982eb2a4e9eb402b606f35eedaf2b" }
+source = { git = "https://github.com/josh-gree/wm.git#2a013a114fd32ece80ca68cfe1d97873aab5d575" }
 dependencies = [
     { name = "click" },
     { name = "modal" },
