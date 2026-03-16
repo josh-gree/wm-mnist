@@ -1,0 +1,26 @@
+[project]
+name = "wm-mnist"
+version = "0.1.0"
+description = "MNIST experiments with wm"
+requires-python = ">=3.14"
+dependencies = [
+    "torch>=2.10.0",
+    "torchvision>=0.25.0",
+    "wm",
+]
+
+[project.scripts]
+wm-mnist = "wm_mnist.app:app.cli"
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.wm]
+volume = "mnist-data"
+data_mount = "/data"
+timeout = 3600
+wandb_secret = "wandb-secret"
+
+[tool.uv.sources]
+wm = { git = "https://github.com/josh-gree/wm.git" }
