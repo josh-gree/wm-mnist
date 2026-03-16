@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from wm import Experiment
 
 
+# cache test
 class MnistCnn(Experiment):
     name = "mnist_cnn"
     gpu = "T4"
