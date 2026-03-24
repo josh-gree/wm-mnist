@@ -14,7 +14,7 @@ class MnistCnn(Experiment):
         dropout: float = 0.25
 
     @staticmethod
-    def run(config: "MnistCnn.Config", wandb_run) -> None:
+    def run(config: "MnistCnn.Config", wandb_run, run_dir) -> None:
         import torch
         import torch.nn as nn
         import torch.optim as optim
