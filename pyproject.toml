@@ -23,4 +23,4 @@ timeout = 3600
 wandb_secret = "wandb-secret"
 
 [tool.uv.sources]
-wm = { git = "https://github.com/josh-gree/wm.git" }
+wm = { git = "https://github.com/josh-gree/wm.git", rev = "snapshot-feature" }
