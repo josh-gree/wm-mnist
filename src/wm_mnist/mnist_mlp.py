@@ -13,13 +13,16 @@ class MnistMlp(Experiment):
         dropout: float = 0.2
 
     @staticmethod
-    def run(config: "MnistMlp.Config", wandb_run) -> None:
+    def run(config: "MnistMlp.Config", wandb_run, run_dir) -> None:
         import torch
         import torch.nn as nn
         import torch.optim as optim
 
         from wm_mnist.data import get_mnist_loaders
         from wm_mnist.models import MLP
+
+        checkpoint_dir = run_dir / "checkpoints"
+        checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
         train_loader, val_loader = get_mnist_loaders(config.batch_size)
 
@@ -71,3 +74,10 @@ class MnistMlp(Experiment):
                 "epoch_val_acc": val_acc,
                 "epoch": epoch,
             })
+
+            torch.save(
+                {"epoch": epoch, "model_state_dict": model.state_dict(), "optimizer_state_dict": optimizer.state_dict()},
+                checkpoint_dir / f"epoch_{epoch:03d}.pt",
+            )
+
+        torch.save(model.state_dict(), run_dir / "model_final.pt")
