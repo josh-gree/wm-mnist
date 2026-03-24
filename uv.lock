@@ -1189,9 +1189,10 @@ wheels = [
 [[package]]
 name = "wm"
 version = "0.1.0"
-source = { git = "https://github.com/josh-gree/wm.git#2a013a114fd32ece80ca68cfe1d97873aab5d575" }
+source = { git = "https://github.com/josh-gree/wm.git?rev=snapshot-feature#645818da3897b3473f72bd67c6df4ab2955b1846" }
 dependencies = [
     { name = "click" },
+    { name = "gitpython" },
     { name = "modal" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
@@ -1212,7 +1213,7 @@ dependencies = [
 requires-dist = [
     { name = "torch", specifier = ">=2.10.0" },
     { name = "torchvision", specifier = ">=0.25.0" },
-    { name = "wm", git = "https://github.com/josh-gree/wm.git" },
+    { name = "wm", git = "https://github.com/josh-gree/wm.git?rev=snapshot-feature" },
 ]
 
 [[package]]
